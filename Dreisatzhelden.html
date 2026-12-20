@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Dreisatzhelden</title>
+<meta name="claude:search" content="Dreisatzhelden: Lernspiel zum Dreisatz für den Matheunterricht, auf Deutsch und Englisch. Fünf Welten (kleines 1×1, großes 1×1, halbe Zahlen, Dezimalzahlen, Meisterwelt), die man von unten nach oben durchspielt: Übungszelt, Hochrechnen, Runterrechnen und Dreisatz, proportional und antiproportional. Pro 60 Sekunden gibt es für jede fehlerfreie Aufgabe einen Stern, ein falsches Ergebnis nimmt einen. Spielstand-Code aus zwei Adjektiven, einem Nomen und einer Ziffer. Helles und dunkles Design für Tablet und Handy.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7;--a:#0a6cff;--b:#d96f00;--f:#8e44d6;--ok:#1fa850;--bad:#e5372d;--star:#f5b301;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mute:#98989d;--line:#3a3a3c;--a:#4da3ff;--b:#ffb340;--f:#c58af9;--ok:#32d74b;--bad:#ff6961;--star:#ffd60a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mute:#98989d;--line:#3a3a3c;--a:#4da3ff;--b:#ffb340;--f:#c58af9;--ok:#32d74b;--bad:#ff6961;--star:#ffd60a;color-scheme:dark}
+*{box-sizing:inherit;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:none;color:var(--ink);font:17px/1.4 var(--ff,Andika,system-ui,sans-serif);-webkit-user-select:none;user-select:none;touch-action:manipulation;overflow-x:hidden}
+#app{max-width:680px;margin:0 auto;padding:18px 16px 28px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,[role=button]:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:2px}svg [role=button]{outline:none}svg [role=button]:focus-visible circle{stroke-width:9}
+h1{font-size:34px;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:20px;text-align:center;margin-bottom:2px}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
+.tot{font-weight:700;color:var(--star);font-size:20px}
+.ic{width:44px;height:44px;border-radius:22px;background:var(--card);font-size:22px;flex:none}
+small{color:var(--mute);font-size:14px}
+.sts i{font-style:normal;color:var(--line);font-size:22px;letter-spacing:2px}.sts .lit{color:var(--star)}
+.code{margin-top:14px;text-align:center;color:var(--mute);font-size:14px}
+.pb{transform-box:fill-box;transform-origin:center;animation:pl 1.4s ease-in-out infinite}@keyframes pl{50%{transform:scale(1.12);stroke-opacity:.45}}
+.top{display:flex;align-items:center;gap:12px}
+.pips{flex:1;display:flex;gap:5px;justify-content:center;align-items:center}
+.pip{width:14px;height:14px;border-radius:7px;background:var(--line)}.pip.on{background:var(--ok)}
+.pip.s{background:none;color:var(--line);font-style:normal;font-size:20px;line-height:14px;text-align:center;width:18px}.pip.s.on{color:var(--star)}
+.bar{height:6px;border-radius:3px;background:var(--line);margin:14px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--ink);border-radius:3px}.bar.late i{background:var(--bad)}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--card);font-size:14px;font-weight:600;color:var(--mute)}
+.ctx{font-size:21px;margin:10px 0 12px}
+.card{background:var(--card);border-radius:24px;padding:8px}
+svg{width:100%;height:auto;display:block}
+.zh{margin-top:10px;padding:10px 14px;border-radius:14px;background:var(--card);color:var(--f);font-weight:600;min-height:46px;opacity:0;transform:translateY(90px);transition:opacity .8s ease,transform .8s ease}
+.zh.in{opacity:1;transform:none}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}.opts .op{flex:0 0 calc((100% - 20px)/3)}.opts .op.t{flex:0 0 calc((100% - 10px)/2)}@media (min-width:600px){.opts .op{flex:0 0 calc((100% - 40px)/5)}.opts .op.t{flex:0 0 calc((100% - 10px)/2)}}
+.op{height:68px;border-radius:18px;background:var(--card);font-size:27px;font-weight:700;color:var(--ink);border:2px solid transparent}
+.op small{font-size:15px;font-weight:500;color:inherit;opacity:.8}.op:active{transform:scale(.96)}
+.op.bad{background:var(--bad)!important;color:#fff!important;border-color:var(--bad)!important}.op.good{background:var(--ok)!important;color:#fff!important;border-color:var(--ok)!important}.op.dim{opacity:.35;background:var(--line)!important;color:var(--mute)!important;border-color:transparent!important}.op:disabled{cursor:default}
+.go{width:100%;height:60px;border-radius:18px;background:var(--ac,var(--a));color:var(--bg);font-weight:700;font-size:20px;margin-top:10px}
+.go.sec{background:var(--card);color:var(--ink)}
+.fb{margin:12px 2px 0;font-size:20px;font-weight:700}.fb.no{color:var(--bad)}
+.res{text-align:center;padding-top:40px;display:grid;gap:12px}.log{display:grid;gap:6px;text-align:left}.lr{display:flex;gap:10px;align-items:baseline;padding:10px 14px;border-radius:14px;background:var(--card)}.lr b{font-size:20px}.lr.ok b{color:var(--ok)}.lr.no b{color:var(--bad)}.lr span{flex:1}.pip.act{background:var(--ink);animation:pa 1.1s ease-in-out infinite}.pip.s.act{background:none;color:var(--star)}@keyframes pa{50%{transform:scale(1.5)}}.res .sts i{font-size:56px}
+.sw{animation:swp .35s ease-out}@keyframes swp{from{transform:translateX(80px);opacity:0}}
+.sw.shake{animation:sh .4s}@keyframes sh{20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+.sheet{position:fixed;inset:0;z-index:50;background:#0006;display:flex;align-items:flex-end;justify-content:center;overflow:auto}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:3px}.seg button{flex:1;padding:10px 6px;border-radius:10px;font-weight:600;color:var(--mute)}.seg .on{background:var(--card);color:var(--ink)}
+.pn2{background:var(--bg);width:100%;max-width:520px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.ph{display:flex;justify-content:space-between;align-items:center}
+.pdone{color:var(--ac,var(--a));font-weight:700;font-size:18px;padding:8px 4px}
+.sl{margin:20px 6px 8px;font-size:14px;font-weight:600;color:var(--mute)}
+.grp{background:var(--card);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;min-height:56px}
+.row+.row{border-top:1px solid var(--line)}
+.row span{display:grid;font-size:17px}.row.col{flex-direction:column;align-items:stretch;gap:8px}
+.cd{font-size:20px;line-height:1.3;-webkit-user-select:text;user-select:text}
+.tg{-webkit-appearance:none;appearance:none;width:51px;height:31px;border-radius:16px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:background .2s;margin:0}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
+.tg:checked{background:var(--ok)}.tg:checked::after{transform:translateX(20px)}
+.pn2 input[type=text]{width:100%;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:0 12px;-webkit-user-select:text;user-select:text}
+.btn{background:var(--ac,var(--a));color:var(--bg);border-radius:12px;padding:12px;font-weight:700}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ftb{background:var(--card);border-radius:14px;padding:12px;text-align:left;font-size:20px;font-weight:700;display:grid;gap:2px;border:2px solid transparent}.ftb.on{border-color:var(--ac,var(--a))}
+.rst{width:100%;margin-top:20px;padding:15px;border-radius:16px;background:var(--card);color:var(--bad);font-weight:700;font-size:17px}
+html{background:var(--bg)}.pips{min-width:0;overflow:hidden;padding:9px 0;margin:-9px 0}
+@media (max-width:560px){.card svg tspan{font-size:21px}}
+@media (max-width:430px){#app{padding:12px 10px 22px}.top{gap:6px}.ic{width:40px;height:40px;font-size:20px}.pips{gap:3px}.pip{width:11px;height:11px;border-radius:6px}.pip.s{width:15px;font-size:17px}.ctx{font-size:18px}.op{height:62px;font-size:24px}h1{font-size:28px}.tot{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.sw,.sw.shake,.swl{animation:none}.zh{transition:none}.pb,.pip.act{animation-name:plo}}@keyframes plo{50%{opacity:.5}}
+.wps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 0 calc(6px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;z-index:2}
+.wp{flex:none;padding:9px 14px;border-radius:99px;background:var(--card);font-weight:700;font-size:15px;white-space:nowrap}.wp.on{background:var(--ac,var(--a));color:var(--bg)}
+.wh{display:flex;justify-content:space-between;align-items:baseline;margin:2px 4px 8px}
+.mp{max-width:520px;border-radius:22px;overflow:hidden;display:block}
+.op.t{color:var(--ink);font-size:20px}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden}#bg svg{position:absolute;left:50%;bottom:0;width:2560px;height:1300px;max-width:none;transform:translateX(-50%)}
+#bg::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:.2;transition:opacity .4s}body.pl #bg::after{opacity:.6}
+.swl{animation:swpl .35s ease-out}@keyframes swpl{from{transform:translateX(-80px);opacity:0}}
+.tr{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--card)}.tr b{min-width:52px;font-size:18px}.tr .dt{flex:1;display:flex;gap:4px;flex-wrap:wrap}.tr .dt i{width:10px;height:10px;border-radius:5px;background:var(--ok)}.tr .dt i.x{background:var(--bad)}.tr span{font-weight:700}
+.ca,.cb{color:inherit}
+:root{--pr:#8e44d6;--an:#5f9b00;--sp:#6b7f95}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pr:#c58af9;--an:#a3d65c;--sp:#8da2b8}}
+:root[data-theme="dark"]{--pr:#c58af9;--an:#a3d65c;--sp:#8da2b8}
+</style></head>
+<body><div id="bg" aria-hidden="true"></div><div id="app"></div>
+<script>
+// Spiel Dreisatzhelden: Stammdaten und Rundenregeln. Muss vor dem Kern geladen werden.
+const GAME={
+ key:'dreisatz.v5',
+ title:'Dreisatzhelden',
+ rules:{seconds:60},   // Wertung 'task' (Standard): jede fehlerfreie Aufgabe ein Stern, ein falsches Ergebnis nimmt einen
+ map:{flip:true},      // Karte von unten nach oben (y wird zu 400−y), Seite startet unten
+ // Spielstände vor der Sternskala 2 werden einmal umgerechnet (v gibt es seit der Wertung pro Aufgabe). S.v bleibt beim Zurücksetzen erhalten.
+ migrate:S=>{if(S.v!==2){Object.values(S.p||{}).forEach(a=>a.forEach(l=>{if(l.s>0)l.s=3*l.s+2}));S.v=2}}
+};
+// Kern: Grundzustand, Speicher, Zahlen- und Zufallshelfer, Sprache und Schreibweise
+const $=s=>document.querySelector(s),app=$('#app');
+let S={p:{},o:{}},G={},cur={st:0},DK=0;
+try{const j=JSON.parse(localStorage.getItem(GAME.key));if(j&&j.p)S=j}catch(e){}
+S.o=S.o||{};
+S.p=S.p||{};
+// Altdaten bereinigen: früher konnte das Laden eines Codes mehrere Einträge je Station anlegen. Heute gilt genau einer.
+for(const id in S.p){const a=S.p[id];S.p[id]=[{s:Array.isArray(a)&&a.length?Math.max(0,...a.map(l=>+l.s||0)):0}]}
+// Spiele können alte Spielstände umrechnen (z. B. neue Sternskala): GAME.migrate(S) steht in meta.js und muss sich selbst über S.v absichern
+if(GAME.migrate)GAME.migrate(S);
+const sv=()=>{try{localStorage.setItem(GAME.key,JSON.stringify(S))}catch(e){}};
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const Q=x=>+(+x).toFixed(6),fmt=n=>String(+(+n).toFixed(2)).replace('.',EN()?'.':','),nice=x=>Math.abs(x*10-Math.round(x*10))<1e-7;
+const rng=(a,b,s=1)=>{const r=[];for(let i=a;i<=b+1e-9;i+=s)r.push(+i.toFixed(1));return r};
+const EN=()=>S.o.lang=='en';                       // Sprache Englisch (nur wählbar, wenn das Spiel GAME.i18n liefert)
+const M=()=>EN()||S.o.intl?'×':'·',D=()=>EN()||S.o.intl?'÷':':';   // intl = Schreibweise-Schalter für Spiele ohne Sprachumschaltung
+const stp=n=>Number.isInteger(Q(n))?1:Number.isInteger(Q(n*2))?.5:.1;
+// Spiel Dreisatzhelden: Konfiguration (Zahlenpools, Welten, Level-Konfigurationen, Stationen)
+let PAL={fm:'#0d8a82',fd:'#d6336c',rm:'#0a6cff',rd:'#d96f00'};
+const INT=rng(2,10),HALF=rng(1,9).map(x=>x+.5),DEC=rng(1.1,9.9,.1).filter(x=>x%1),D11=rng(1.1,1.9,.1).filter(x=>x%1),SM=rng(.2,.9,.1);
+const WN=[{n:'Kleines 1×1'},{n:'Großes 1×1'},{n:'Halbe Zahlen'},{n:'Dezimalzahlen'},{n:'Meisterwelt'}];
+const UPc=[
+[{f:[2,5,10],S:[2,10]},{f:[3,4],S:[2,10]},{f:[6,7],S:[2,10]},{f:[8,9],S:[2,10]},{f:INT,S:[2,10]}],
+[{f:rng(11,13),S:[2,5]},{f:rng(14,16),S:[2,5]},{f:rng(17,20),S:[2,5]},{f:rng(11,20),S:[2,9]}],
+[{f:HALF,S:[2,10],int:1,z:1},{f:HALF,S:[2,10],z:1},{f:[.5,.1],S:[2,20],z:1}],
+[{f:D11,S:[2,60],int:1,z:1},{f:SM,S:[2,60],int:1,z:1},{f:DEC,S:[2,9],z:1}]];
+const DNc=[
+[{f:[2,5,10],S:[2,10],one:1},{f:[3,4],S:[2,10],one:1},{f:[6,7,8,9],S:[2,10],one:1},{f:INT,S:[2,10],one:.3},{f:INT,S:[2,10]}],
+[{f:rng(11,15),S:[2,5],one:1},{f:rng(11,20),S:[2,5],one:1},{f:rng(11,15),S:[2,5],one:.3},{f:rng(11,20),S:[2,9],one:.2}],UPc[2],UPc[3]];
+const DRc=[
+[{A:[2,5],U:rng(2,5)},{A:[2,9],U:rng(2,9)},{A:[3,9],U:rng(2,12)}],
+[{A:[11,15],U:rng(2,6)},{A:[11,20],U:rng(2,9)},{A:[11,20],U:rng(2,12)}],
+[{A:[2,10],U:HALF,int:1,P:'h'},{A:[2,10],U:HALF,P:'h'},{A:[2,20],U:HALF,P:'h'}],
+[{A:[2,9],U:DEC,int:1,P:'d'},{A:[2,20],U:DEC,int:1,P:'d'},{A:[2,9],U:DEC,P:'d'}]];
+const MXc=[{f:INT,S:[2,10]},{f:rng(11,20),S:[2,9]},{f:HALF,S:[2,10],int:1,z:1},{f:D11.concat(SM),S:[2,60],int:1,z:1},{f:DEC,S:[2,9],z:1}];
+const MKc=[DRc[0][1],DRc[1][1],DRc[2][0],DRc[3][0],DRc[3][2]];
+const ST=[];
+const add=(w,k,tr,lv,n,x,y)=>ST.push({w,k,tr,lv,n,x,y,menu:k=='z',id:`w${w}${k}${tr[0]}`});
+for(let w=0;w<5;w++)add(w,'z','mix',[{}],'Übungszelt',180,48);
+for(let w=0;w<4;w++){
+ const y0=138,dy=100;
+ [['up','Hochrechnen',UPc[w]],['dn','Runterrechnen',DNc[w]],['dr','Dreisatz',DRc[w]]].forEach(([k,n,lv],j)=>['prop','anti'].forEach((tr,q)=>add(w,k,tr,lv,n,q?265:95,y0+j*dy)));
+}
+add(4,'m1','mix',MXc,'Hoch & Runter',100,150);add(4,'m2','mix',MKc,'Dreisatz',260,265);
+ST.forEach((s,i)=>{
+ s.c=s.tr=='prop'?'var(--pr)':s.tr=='anti'?'var(--an)':'var(--ink)';
+ const f=(k,tr)=>ST.findIndex(t=>t.w==s.w&&t.k==k&&(!tr||t.tr==tr));
+ s.pr=s.tr=='anti'?[f(s.k,'prop')]:s.k=='up'||s.k=='m1'?[f('z')]:s.k=='dn'?[f('up','prop')]:s.k=='dr'?[f('dn','prop')]:s.k=='m2'?[f('m1')]:[];
+});
+// Kern: Fortschritt je Station, Sternanzeige, Stationen einer Welt
+const prog=i=>S.p[ST[i].id]=S.p[ST[i].id]||[{s:0}];
+const sum=i=>prog(i).reduce((n,l)=>n+l.s,0),wsum=w=>ST.reduce((n,s,i)=>n+(s.w==w?sum(i):0),0);
+const st=n=>n>3?`<span class="sts"><i class="lit">★ ${n}</i></span>`:`<span class="sts">${[1,2,3].map(x=>`<i class="${x<=n?'lit':''}">★</i>`).join('')}</span>`;
+const wIx=w=>ST.map((_,i)=>i).filter(i=>ST[i].w==w);
+// Kern: Werkzeugkasten für neue Spiele (alles optional, nichts davon ist für den Kern nötig)
+
+// Stationen aus einer Beschreibung bauen. worlds: [{n:'Weltname', stations:[{id,k,n,x,y,after:['id',…],c,menu,lv,…}]}]
+// Pflicht je Station: id (eindeutig), n (Name), x, y (Position auf der Karte 360×410). Alles andere ist optional.
+// after = Ids der Vorgänger (Verbindungslinien). Eigene Felder (k, lv, …) liest nur das Spiel.
+// Liefert ST; die Weltnamen setzt das Spiel selbst: const WN=worlds.map(x=>({n:x.n}))
+function makeStations(worlds){
+ const L=[];
+ worlds.forEach((W,w)=>W.stations.forEach(d=>L.push(Object.assign({w,lv:[{}],c:'var(--a)',pr:[],icon:'★'},d))));
+ L.forEach(s=>{s.pr=(s.after||[]).map(id=>{const j=L.findIndex(t=>t.id==id);if(j<0)throw new Error('Unbekannte Vorgänger-Id: '+id);return j})});
+ return L;
+}
+// Fünf Antworten aus der richtigen Zahl v und einem Pool falscher Kandidaten (mindestens 4 verschiedene ≠ v).
+// Aufsteigend sortiert, Position der richtigen Antwort zufällig und nie dreimal in Folge gleich (posOK).
+// o = zusätzliche Felder des Schritts, z. B. {k:'r',u:'€'}. Rückgabe: Schritt {o:[…], c:Index, …o}
+function pickOpts(v,pool,o){
+ let l,c;
+ for(let n=0;n<30;n++){
+  const w=[...new Set(pool.map(Q).filter(x=>x!=v))].sort(()=>Math.random()-.5).slice(0,4);
+  l=[...w,v].sort((a,b)=>a-b);c=l.indexOf(v);if(posOK(c))break;
+ }
+ G.pos.push(c);return Object.assign({o:l,c},o);
+}
+// Wie pickOpts, aber für Texte: Reihenfolge zufällig statt sortiert (z. B. Vokabeln, Satzzeichen)
+function pickText(v,pool,o){
+ let l,c;
+ for(let n=0;n<30;n++){
+  const w=[...new Set(pool.filter(x=>x!=v))].sort(()=>Math.random()-.5).slice(0,4);
+  c=ri(0,w.length);l=[...w.slice(0,c),v,...w.slice(c)];if(posOK(c))break;
+ }
+ G.pos.push(c);return Object.assign({o:l,c},o);
+}
+// Kern: Antwort-Grundbausteine: dopts (5er-Fenster um eine Zahl), posOK (Position nie dreimal gleich), mark (Feedback-Farben, auch für Schritte mit mehreren richtigen Antworten s.ok), shk (Wackeln)
+function dopts(r){const s=stp(r);for(let n=0;n<30;n++){const k=ri(0,4),l=[0,1,2,3,4].map(j=>Q(r+(j-k)*s));if(l.every(v=>v>0))return l}return[0,1,2,3,4].map(j=>Q(r+j*s))}
+const posOK=k=>{const h=(G.pos=G.pos||[]).slice(-2);return!(h.length==2&&h[0]==k&&h[1]==k)};
+const mark=(s,j)=>document.querySelectorAll('.op').forEach((e,i)=>{e.disabled=true;e.classList.add((s.ok?s.ok.includes(s.o[i]):i==s.c)?'good':i==j?'bad':'dim')});
+const shk=()=>{const w=$('#sw');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake')};
+// Spiel Dreisatzhelden: Antwortstrategien (Nachbarprodukte beim Malnehmen, Faktor mit additivem Fehler).
+function mopts2(x,y){
+ const sx=stp(x),sy=stp(y),v=Q(x*y),sh=a=>a.sort(()=>Math.random()-.5);
+ const pool=[[x+sx,y,'x'],[x-sx,y,'x'],[x,y+sy,'y'],[x,y-sy,'y'],[x+sx,y+sy,'z'],[x-sx,y-sy,'z'],[x+sx,y-sy,'z'],[x-sx,y+sy,'z']].map(([p,q,t])=>({v:Q(p*q),t})).filter(e=>e.v>0&&e.v!=v&&(!Number.isInteger(Q(v*2))||Number.isInteger(Q(e.v*2))));
+ for(let n=0;n<80;n++){
+  const k=ri(0,4),all=[...new Map(sh([...pool]).map(e=>[e.v,e])).values()],lo=all.filter(e=>e.v<v),hi=all.filter(e=>e.v>v);
+  if(lo.length<k||hi.length<4-k)continue;
+  const pk=[...lo.slice(0,k),...hi.slice(0,4-k)];
+  if(pk.some(e=>e.t=='x')&&pk.some(e=>e.t=='y'))return[...pk.map(e=>e.v),v].sort((a,b)=>a-b);
+ }
+ return dopts(v);
+}
+function fopts2(f,a,a2){
+ const s=stp(f),P=[...new Set([Q(f+s),Q(f-s),Q(f+2*s),Q(f-2*s),Q(f+3*s),Q(f-3*s),Q(f+4*s)].filter(v=>v>0&&(f<1||v>1)&&Math.abs(v-f)>1e-9))],rk=v=>Math.abs(v-f);
+ const lo=P.filter(v=>v<f).sort((x,y)=>rk(x)-rk(y)),hi=P.filter(v=>v>f).sort((x,y)=>rk(x)-rk(y));
+ let k=0;
+ for(let n=0;n<40;n++){const q=ri(0,4);if(lo.length>=q&&hi.length>=4-q&&posOK(q)){k=q;break}k=Math.min(lo.length,4)}
+ const o=[...lo.slice(0,k),...hi.slice(0,4-k),f].sort((x,y)=>x-y);
+ G.pos.push(k);return{o,c:k,k:'f',u:''};
+}
+const mcq=(v,m,x,y,o)=>{let l,c;for(let n=0;n<30;n++){l=m?mopts2(x,y):dopts(v);c=l.findIndex(z=>Math.abs(z-v)<1e-6);if(posOK(c))break}G.pos.push(c);return Object.assign({o:l,c},o)};
+// Spiel Dreisatzhelden: Kontexttexte (deutsch und englisch) und Hilfstexte
+const CP=[
+['{a} kg Äpfel kosten {b} €.','Wie viel kosten {a2} kg Äpfel?','kg','€'],
+['Ein Auto fährt mit {a} l Benzin {b} km weit.','Wie weit fährt es mit {a2} l?','l','km'],
+['{a} m Stoff kosten {b} €.','Wie viel kosten {a2} m Stoff?','m','€'],
+['In {a} min füllt ein Hahn {b} l Wasser ein.','Wie viel Wasser fließt in {a2} min?','min','l']];
+const CA=[
+['Bei {a} km/h dauert die Fahrt {b} min.','Wie lange dauert sie bei {a2} km/h?','km/h','min'],
+['Ein Hahn mit {a} l/min füllt das Becken in {b} min.','Wie lange braucht er bei {a2} l/min?','l/min','min'],
+['Bei {a} S./Tag liest du das Buch in {b} Tagen.','Wie viele Tage sind es bei {a2} S./Tag?','S./Tag','Tage'],
+['{a} Arbeiter bauen eine Mauer in {b} Tagen.','Wie viele Tage brauchen {a2} Arbeiter?','Arbeiter','Tage',1]];
+const C=(c,v)=>`<b class="c${c}">${fmt(v)}</b>`;
+const FT=(s,t)=>s.replace('{a}',C('a',t.a)).replace('{b}',C('b',t.b)).replace('{a2}',C('a',t.a2));
+const CPe=[['{a} kg of apples cost {b} €.','How much do {a2} kg of apples cost?','kg','€'],['A car drives {b} km on {a} l of petrol.','How far does it go on {a2} l?','l','km'],['{a} m of fabric cost {b} €.','How much do {a2} m of fabric cost?','m','€'],['A tap fills {b} l of water in {a} min.','How much water flows in {a2} min?','min','l']];
+const CAe=[['At {a} km/h the trip takes {b} min.','How long does it take at {a2} km/h?','km/h','min'],['A tap at {a} l/min fills the tank in {b} min.','How long does it take at {a2} l/min?','l/min','min'],['At {a} pages/day you read the book in {b} days.','How many days does it take at {a2} pages/day?','pages/day','days'],['{a} workers build a wall in {b} days.','How many days do {a2} workers need?','workers','days',1]];
+const ctx=(pr,a,a2)=>pick((EN()?(pr?CPe:CAe):(pr?CP:CA)).filter(x=>!x[4]||(Number.isInteger(a)&&Number.isInteger(a2))));
+const zt=f=>EN()?(f==.5?'0.5 is a half: take half':f>1&&f%1==.5?`${fmt(f)} = ${f-.5} + a half: first times ${f-.5}, then add half`:`${fmt(f)} is ${fmt(f*10)} tenths`):f==.5?'0,5 ist ein Halbes: die Hälfte nehmen':f>1&&f%1==.5?`${fmt(f)} = ${f-.5} + ein Halbes: erst mit ${f-.5}, dann die Hälfte dazu`:`${fmt(f)} sind ${fmt(f*10)} Zehntel`;
+// Spiel Dreisatzhelden: Aufgabengeneratoren (inkl. Zwischenmenge/Teiler-Strategie, direkter Weg)
+const tyStep=pr=>({k:'t',o:['Proportional','Antiproportional'],c:pr?0:1,u:''});
+const isMul=(t,k)=>t.kd?(t.dr&&k=='fd'?topM(t):t.dr&&k=='r'?botM(t):k=='f1'?false:k=='u'?!t.pr:k=='f2'?true:!!t.pr):(k=='f'?!!t.up:!!t.pr==!!t.up);
+const mlist=(t,c,pr)=>{const L=[1];if(c.P||!Number.isInteger(t.a)||!Number.isInteger(t.a2))return L;
+ for(let m=2;m<Math.min(t.a,t.a2);m++){if(t.a%m||t.a2%m)continue;const um=Q(pr?t.b*m/t.a:t.a*t.b/m);
+  if(nice(um)&&um>0&&um<1000&&![t.a,t.a2,m].includes(um)&&(!c.int||um%1==0))L.push(m)}return L};
+const dst=t=>{const m=t.m||1,pr=t.pr,fa=t.a/m,fb=t.a2/m,H=S.o.help||m==1;t.um=Q(pr?t.b/fa:t.b*fa);
+ return[...(H?[]:[Object.assign(fopts2(fa,t.a,m),{k:'f1'})]),mcq(t.um,!pr,t.b,fa,{k:'u',u:t.x[3]}),...(H?[]:[Object.assign(fopts2(fb,m,t.a2),{k:'f2'})]),mcq(t.r,pr,t.um,fb,{k:'r',u:t.x[3]})]};
+const topM=t=>t.a2>t.a,botM=t=>t.pr?t.a2>t.a:t.a2<t.a,dirOK=t=>Number.isInteger(t.a)&&Number.isInteger(t.a2)&&(t.a2%t.a==0||t.a%t.a2==0);
+const drs=t=>{const fv=Math.max(t.a,t.a2)/Math.min(t.a,t.a2);return[...(S.o.help?[]:[Object.assign(fopts2(fv,t.a,t.a2),{k:'fd'})]),mcq(t.r,botM(t),t.b,fv,{k:'r',u:t.x[3]})]};
+const zst=t=>{const{a,a2}=t,vn=[1,...t.ms.filter(m=>m>1).slice(-2)],ex=['direkt'],ok=t.dir?[...vn,'direkt']:vn,iv=Number.isInteger(a)&&Number.isInteger(a2),dv=v=>iv&&(a%v==0)!=(a2%v==0),pool=[];
+ for(let v=2;v<=Math.max(a,a2,9);v++)if(!ok.includes(v)&&v!=a&&v!=a2)pool.push(v);
+ const sh=l=>[...l].sort(()=>Math.random()-.5);let o,c;
+ for(let n=0;n<20;n++){o=[...[...vn,...[...sh(pool.filter(dv)),...sh(pool.filter(v=>!dv(v)))].slice(0,5-vn.length-ex.length)].sort((x,y)=>x-y),...ex];c=o.indexOf(1);if(posOK(c))break}
+ G.pos.push(c);return{k:'z',o,c,ok,u:t.x[2]}};
+const setm=(t,m,i)=>{t.dr=m==='direkt';t.m=t.dr?1:m;t.st.splice(i+1,t.st.length,...(t.dr?drs(t):dst(t)))};
+function gen(c,d,tr,fx,gn){
+ const up=d=='up',pr=tr=='prop',bm=up==pr;let t;
+ for(let n=0;n<4000&&!t;n++){
+  const f=fx||pick(c.f),one=!up&&Number.isInteger(f)&&Math.random()<(c.one||0),sa=one?1:ri(...c.S),sb=ri(...c.S);
+  const a=up?sa:Q(sa*f),a2=up?Q(sa*f):sa,b=bm?sb:Q(sb*f),r=bm?Q(sb*f):sb;
+  if([a,a2,b,r].every(v=>nice(v)&&v>0&&v<1000&&(!c.int||v%1==0))&&a!=a2&&b!=r&&b!=1&&r!=1&&(one||(a!=1&&a2!=1))&&![a,a2].some(v=>v==b||v==r))t={a,b,f,a2,r};
+ }
+ t=t||{a:2,b:3,f:2,a2:4,r:6};
+ const x=ctx(pr,t.a,t.a2),fs=!S.o.help;
+ return Object.assign(t,{up,pr,x,fs,gen:gn,ua:x[2],ub:x[3],zh:c.z?zt(t.f):'',key:t.a+'|'+t.b+'|'+t.f,st:[...(gn?[tyStep(pr)]:[]),...(fs?[fopts2(t.f,t.a,t.a2)]:[]),mcq(t.r,bm,t.b,t.f,{k:'r',u:x[3]})]});
+}
+const ZP=[INT,rng(11,20),HALF,[...DEC,...SM]];
+function genZ(w){
+ let t;
+ for(let n=0;n<600&&!t;n++){
+  const wp=w==4?ri(0,3):w,y=pick(ZP[wp]),x=ri(2,10),p=Q(x*y),dv=Math.random()<.4;
+  if(!nice(p)||p>=1000||p==1||x==y||p==y)continue;
+  t=dv?{a:y,a2:1,b:p,r:x,up:false}:{a:1,a2:y,b:x,r:p,up:true};t.f=y;
+ }
+ t=t||{a:1,a2:3,b:2,r:6,f:3,up:true};
+ return Object.assign(t,{z:1,pr:1,fs:false,hint:1,ua:'',ub:'',key:t.a+'|'+t.b+'|'+t.f,st:[mcq(t.r,t.up,t.b,t.f,{k:'r',u:''})]});
+}
+function genK(c,pr,gn){
+ let t;
+ for(let n=0;n<4000&&!t;n++){
+  let a=ri(...c.A),a2=ri(...c.A),b,u,r;
+  if(pr){u=pick(c.U);b=Q(a*u);r=Q(a2*u)}
+  else if(!c.P){const m=ri(2,3);b=a2*m;r=a*m;u=a*b}
+  else{const P=c.P=='h'?HALF:DEC;a=pick(P);a2=pick(P);b=ri(2,12);u=Q(a*b);r=Q(u/a2)}
+  const wd=!c.P&&n%3==0,wr=!c.P&&n%3==1;
+  if(a!=a2&&r!=b&&u!=1&&(!wd||mlist({a,b,a2,u,r},c,pr).length>1)&&(!wr||dirOK({a,a2}))&&![a,a2].some(v=>v==b||v==u||v==r)&&[b,u,r].every(v=>nice(v)&&v>0&&v<1000)&&(!c.int||[b,r,...(pr?[]:[u])].every(v=>v%1==0)))t={a,b,a2,u,r};
+ }
+ if(t){t.ms=mlist(t,c,pr);t.dir=dirOK(t)}
+ t=t||{a:3,b:12,a2:5,u:4,r:20,ms:[1]};
+ const x=ctx(pr,t.a,t.a2);
+ Object.assign(t,{kd:1,m:1,pr,x,gen:gn,ua:x[2],ub:x[3],key:t.a+'|'+t.b+'|'+t.a2,
+  });t.st=[...(gn?[tyStep(pr)]:[]),zst(t),...dst(t)];return t;
+}
+// Spiel Dreisatzhelden: doppelte Zahlengerade (SVG)
+const V=v=>typeof v=='number'?fmt(v):v;
+const tx=(x,y,c,v,u)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="28" font-weight="700" style="fill:${c}">${V(v)}<tspan font-size="16" dx="4" font-weight="500" style="fill:var(--mute)">${v==='?'||v===''?'':u}</tspan></text>`;
+function svg(t,p=1){
+ const si=G.si,k=t.st[si]?t.st[si].k:'x',hint=t.hint,pr=t.pr,dn=new Set(t.st.slice(0,si).map(s=>s.k)),fin=dn.has('r'),tk=t.gen&&k=='t',rc=isMul(t,k)?PAL.rm:PAL.rd;
+ let C,A;
+ if(t.kd){
+  const zq=k=='f2'?1:k=='r'?p:k=='x'?1:0,zv=1;
+  const mm=t.m||1;C=[{t:mm,tv:k=='z'?'?':undefined,tq:k=='z',b:dn.has('u')?t.um:(k=='u'?'?':''),o:1,q:k=='u'},{t:t.a,b:t.b,o:1},{t:t.a2,b:fin?t.r:(k=='r'?'?':''),o:1,q:k=='r'}];
+  if(t.dr){C[0].o=0;C[0].t=0}
+  const ord=[0,1,2].sort((x,y)=>C[x].t-C[y].t),X3=[];ord.forEach((c,r)=>X3[c]=(t.dr?[0,190,450]:[110,320,530])[r]);
+  const X2=[150,490];
+  C.forEach((c,i)=>c.x=i==2?X3[2]:X2[i]*(1-zv)+X3[i]*zv);
+  const fvv=Math.max(t.a,t.a2)/Math.min(t.a,t.a2);
+  A=t.dr?[{i:1,j:2,lt:(topM(t)?M():D())+' '+(k=='fd'&&!hint?'?':fmt(fvv)),lb:(botM(t)?M():D())+' '+fmt(fvv),o:k=='z'?0:1,ob:k=='r'?p:k=='x'?1:0,sT:1,sB:1,pl:k=='fd'&&!hint,fo:1,sp:1,ds:1}]:[{i:1,j:0,lt:D()+' '+(k=='f1'&&!hint?'?':fmt(t.a/mm)),lb:(pr?D():M())+' '+fmt(t.a/mm),o:(k=='f1'||k=='u'||k=='f2')?1:k=='r'?1-p:0,ob:(k=='u'||k=='f2')?1:k=='r'?1-p:0,sT:1,sB:1,pl:k=='f1'&&!hint,fo:1},
+     {i:0,j:2,lt:M()+' '+(k=='f2'&&!hint?'?':fmt(t.a2/mm)),lb:(pr?M():D())+' '+fmt(t.a2/mm),o:zq,ob:(k=='r'||k=='x')?(k=='r'?p:1):0,sT:1,sB:1,pl:k=='f2'&&!hint,fo:1}];
+ }else{
+  C=[{t:t.a,b:t.b,o:1},{t:t.a2,b:fin?t.r:((k=='t'||(t.fs&&k=='f'))?'':'?'),o:1,q:!fin&&k!='t'&&!(t.fs&&k=='f')}];
+  const lo=C[0].t<C[1].t?0:1;C[lo].x=150;C[1-lo].x=490;
+  const f1=t.fs&&k=='f',op=t.up?M():D(),bo=pr?op:(t.up?D():M());
+  if(t.fs)C[0].bo=C[1].bo=f1?.25:.25+.75*p;
+  A=[{i:0,j:1,lt:op+' '+(f1?'?':fmt(t.f)),lb:bo+' '+fmt(t.f),o:k=='t'?0:1,ob:t.fs?(f1?.12:.12+.78*p):1,sT:1,sB:!f1,pl:f1,fo:t.fs?1:undefined}];
+ }
+ if(t.kd&&k=='z')A=[{i:1,j:0,o:1,ob:0,sT:0,sB:0,fo:1,nu:1,lt:'',lb:''},{i:1,j:2,o:1,ob:0,sT:0,sB:0,fo:1,sp:1,ds:1,lt:'',lb:''}];
+ const fo=hint?1:.35;
+ let o=`<svg viewBox="0 0 640 300" role="img" aria-label="Doppelte Zahlengerade"><defs><marker id="hm" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1,1.5L10,6L1,10.5z" style="fill:${PAL.fm}"/></marker><marker id="hd" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1,1.5L10,6L1,10.5z" style="fill:${PAL.fd}"/></marker><marker id="hs" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1,1.5L10,6L1,10.5z" style="fill:var(--sp)"/></marker><marker id="m" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1,1.5L10,6L1,10.5z" style="fill:var(--mute)"/></marker></defs>`;
+ for(const a of A){
+  if(a.o<.01)continue;
+  const xs=C[a.i].x,xe=C[a.j].x,mx=(xs+xe)/2,dr=Math.sign(xe-xs);
+  for(const[y,c,l]of[[72,10,a.lt],[232,292,a.lb]]){
+   const py=(y+c)/2,bt=y>150,oo=bt&&a.ob!==undefined?a.ob:a.o,sh=bt?(a.sB??hint):(a.sT??hint),ac=a.nu?'var(--mute)':a.sp?'var(--sp)':/^[·×]/.test(l)?PAL.fm:PAL.fd;
+   o+=`<path d="M${xs+dr*30} ${y}Q${mx} ${c} ${xe-dr*30} ${y}" fill="none" opacity="${oo*(a.fo??fo)}" style="stroke:${ac}" stroke-width="2.5" stroke-linecap="round"${a.ds?' stroke-dasharray="7 7"':''} marker-end="url(#${a.nu?'m':a.sp?'hs':ac==PAL.fm?'hm':'hd'})"/>`;
+   if(sh)o+=`<g class="${a.pl&&!bt?'pb':''}" opacity="${oo}"><rect x="${mx-52}" y="${py-18}" width="104" height="36" rx="18" style="fill:var(--card)"/><rect x="${mx-52}" y="${py-18}" width="104" height="36" rx="18" style="fill:${ac};fill-opacity:.18;stroke:${ac}" stroke-width="2"/><text x="${mx}" y="${py+8}" text-anchor="middle" font-size="22" font-weight="700" style="fill:${ac}">${l}</text></g>`;
+  }
+ }
+ const vs=C.filter(c=>c.o>.01).map(c=>c.x),x0=Math.min(...vs)-40,x1=Math.max(...vs)+40,ar=(y,a,b)=>`<path d="M${a} ${y}L${b} ${y}" style="stroke:var(--mute)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m)"/>`;
+ o+=tk?`<path d="M${x0} 148L${x1} 148" style="stroke:var(--line)" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>`:pr?ar(148,x0,x1):ar(139,x0,x1)+ar(157,x1,x0);
+ C.forEach((c,i)=>{if(c.o<.01)return;o+=`<g opacity="${c.o}"><line x1="${c.x}" x2="${c.x}" y1="116" y2="180" style="stroke:${c.tq?'var(--mute)':'var(--line)'}" stroke-width="${c.tq?4:3}" stroke-linecap="round"${c.tq?' stroke-dasharray="6 9"':''}/>${c.tq?`<circle class="pb" cx="${c.x}" cy="97" r="27" fill="none" style="stroke:var(--mute)" stroke-width="3"/>`:''}${tx(c.x,106,'var(--ink)',c.tv??c.t,t.ua)}<g opacity="${c.bo??1}">${c.q&&c.b=='?'?`<circle class="pb" cx="${c.x}" cy="197" r="27" fill="none" style="stroke:${rc}" stroke-width="3"/>`:''}${tx(c.x,208,fin&&i==C.length-1?'var(--ok)':(c.b==='?'?rc:'var(--ink)'),c.b,t.ub)}</g></g>`});
+ return o+'</svg>';
+}
+// Spiel Dreisatzhelden: Szenen der fünf Welten
+const SC=[['#cdeaff','#a8dc92','#86c874','#15213a','#2b5a3c','#21472f'],['#d9e8f0','#7e96ac','#4f8a62','#16212e','#3a4d63','#2a5a40'],['#ffe8b5','#e5c070','#cf9f4e','#2a1d18','#6b5230','#54401f'],['#f7e1c9','#dba978','#bf8a5c','#241c24','#5c4636','#46352a'],['#0e1033','#2a2060','#1b1646','#0e1033','#2a2060','#1b1646']];
+function scene(w){
+ const SW=2560,SH=1300,cx=1280,p=SC[w],o=DK?3:0;
+ const hl=(y,a,c,op)=>`<path d="M0 ${y}Q320 ${y-a} 640 ${y}T1280 ${y}T1920 ${y}T2560 ${y}V${SH}H0Z" fill="${c}" opacity="${op||1}"/>`;
+ let s=`<rect width="${SW}" height="${SH}" fill="${p[o]}"/>`;
+ if(w==4||DK)s+=[...Array(150)].map((_,i)=>`<circle cx="${(i*137.5)%SW}" cy="${(i*71.3)%760+40}" r="${1.2+i%3*.8}" fill="#fff" opacity="${w==4?.8:.6}"/>`).join('');
+ if(w<4)s+=DK?`<circle cx="${cx+170}" cy="560" r="30" fill="#f1eecb"/>`:`<circle cx="${cx+170}" cy="560" r="38" fill="#ffe27a"/>`;
+ const y1=SH-520,y2=SH-380,y3=SH-220,at=(a)=>a.map(d=>cx+d);
+ if(w==1)s+=`<path d="M${cx-900} ${y1}L${cx-640} ${y1-300}L${cx-380} ${y1}ZM${cx-480} ${y1}L${cx-180} ${y1-340}L${cx+120} ${y1}ZM${cx+60} ${y1}L${cx+330} ${y1-280}L${cx+600} ${y1}ZM${cx+500} ${y1}L${cx+760} ${y1-240}L${cx+1020} ${y1}Z" fill="#000" opacity=".15"/>`;
+ s+=hl(y1,90,p[o+1])+hl(y2,70,p[o+2])+hl(y3,50,p[o+1],.75);
+ if(w==0)s+=`<g fill="#fff" opacity="${DK?.1:.85}">${[[-200,540],[60,500],[-420,600],[420,590]].map(([d,y])=>`<ellipse cx="${cx+d}" cy="${y}" rx="64" ry="18"/><ellipse cx="${cx+d+36}" cy="${y-14}" rx="38" ry="16"/>`).join('')}</g>`;
+ if(w==1)s+=at([-300,-120,160,320,-520,520,700,-700]).map(x=>`<path d="M${x-22} ${y2+20}L${x} ${y2-50}L${x+22} ${y2+20}Z" fill="#1f6b43" opacity=".85"/>`).join('');
+ if(w==2)s+=at([-180,260,-480,640]).map(x=>`<path d="M${x} ${y2+40}v-90" stroke="#6b4a20" stroke-width="7"/><ellipse cx="${x}" cy="${y2-55}" rx="56" ry="14" fill="#6f8a3a"/>`).join('');
+ if(w==3)s+=at([-260,200,-560,520]).map(x=>`<path d="M${x} ${y2+30}l22 -38l36 10l16 28z" fill="#6f655d" opacity=".75"/>`).join('');
+ if(w==4)s+=`<circle cx="${cx-260}" cy="${y2-20}" r="50" fill="#7d5bd8" opacity=".5"/><ellipse cx="${cx-260}" cy="${y2-20}" rx="80" ry="14" fill="none" stroke="#b9a6ff" stroke-width="4" opacity=".6"/>`;
+ return s;
+}
+// Spiel Dreisatzhelden: englisches Wörterbuch (deutscher Text → englischer Text). Der Kern übersetzt damit alle Texte, wenn Englisch gewählt ist.
+const WORTBUCH_EN={"Dreisatzhelden": "Rule of Three Heroes", "Dreisatz": "Rule of three", "Hoch & Runter": "Up & Down", "Übungszelt": "Practice tent", "Hochrechnen": "Scale up", "Runterrechnen": "Scale down", "Kleines 1×1": "Small times tables", "Großes 1×1": "Big times tables", "Halbe Zahlen": "Half numbers", "Dezimalzahlen": "Decimals", "Meisterwelt": "Master world", "Antiproportional": "Inversely proportional", "Gemischt": "Mixed", "Rechne aus.": "Calculate.", "Tipp:": "Tip:", "Üben": "Practice", "Zurück": "Back", "Nochmal": "Again", "Nächstes Level": "Next level", "Meine Reihen ansehen": "View my tables", "Deine Aufgaben": "Your tasks", "So läuft es bei dir": "How you're doing", "Die letzten 10 Aufgaben je Reihe": "Your last 10 tasks per table", "Noch keine Aufgaben geübt. Starte eine Runde, dann siehst du hier, welche Reihen schon sitzen.": "No tasks practiced yet. Start a round and you will see here which tables you already know.", "· alles gemischt": "· all mixed", "Noch nicht geschafft": "Not passed yet", "Geschafft": "Passed", "Stark": "Strong", "Perfekt": "Perfect", "fehlerfrei gelöst": "solved without errors", "falsch": "wrong", "Jede fehlerfreie Aufgabe gibt einen Stern, ein falsches Ergebnis nimmt einen.": "Every task solved without errors earns a star, a wrong result takes one away.", "Gut gemacht!": "Well done!", "Noch kein Stern": "No star yet", "Zwischenmenge": "Intermediate amount", "Faktor": "Factor", "Zwischenwert": "Intermediate value", "Ergebnis": "Result", "Typ": "Type", "Du hast gewählt:": "You chose:", "Richtig:": "Correct:", "Dein Code:": "Your code:", "Dein Code": "Your code", "Einstellungen": "Settings", "Fertig": "Done", "Sprache": "Language", "Englisch": "English", "Aussehen": "Appearance", "Hell": "Light", "Dunkel": "Dark", "Schrift": "Font", "5 l Wasser": "5 l of water", "Hilfe": "Help", "Pfeilhilfe": "Arrow help", "Der Faktor steht schon am Pfeil": "The factor is already shown on the arrow", "Spielstand": "Progress", "Code laden": "Load code", "Spielstand zurücksetzen": "Reset progress", "Wirklich löschen? Nochmal tippen": "Really delete? Tap again", "Zu viele Versuche. Warte kurz und probiere es dann nochmal.": "Too many tries. Wait a moment and try again.", "Dieser Code passt nicht. Prüfe die Adjektive, das Nomen und die Ziffer.": "This code does not fit. Check the adjectives, the noun and the digit.", "Code eintippen, z. B. roter lustiger Apfel 7": "Enter code, e.g. roter lustiger Apfel 7", "Karte": "Map", "Zur Karte": "Back to map", "Beenden": "Quit", "Lösungsweg": "Solution path", "Tippe auf eine Aufgabe, um den Lösungsweg zu sehen.": "Tap a task to see the solution path.", "Doppelte Zahlengerade": "Double number line", "direkt": "direct"};
+// Spiel Dreisatzhelden: Kartenkopf, Übungszelt, Stationsweiche
+const hd=(t,x,c)=>{t=T(t);const w=Math.max(128,t.length*7.4+18);return`<rect x="${x-w/2}" y="8" width="${w}" height="22" rx="11" style="fill:var(--card)" opacity=".92"/><text x="${x}" y="24" text-anchor="middle" font-size="13" font-weight="700" style="fill:${c}">${t}</text>`};
+const icon=s=>s.k=='up'?M():s.k=='dn'?D():s.k=='m1'?'↕':'♛';
+function tent(){
+ clearInterval(G.iv);G={};document.body.classList.remove('pl');
+ const i=cur.st,s=ST[i];setBg(s.w);
+ const sc=a=>a.reduce((n,v)=>n+v,0)/a.length;
+ const rows=Object.entries(S.tr||{}).filter(([k])=>k.startsWith(s.w+':')).map(([k,a])=>[+k.split(':')[1],a]).sort((x,y)=>sc(x[1])-sc(y[1])||x[0]-y[0]);
+ app.innerHTML=`<div class="hd"><button class="ic" data-a="map" aria-label="Zur Karte">‹</button><div style="text-align:center"><h1 style="font-size:26px">Übungszelt</h1><small>${WN[s.w].n} · alles gemischt</small></div><span class="tot">★ ${sum(i)}</span></div>
+ <button class="go" data-a="go" data-v="${i}">Üben</button>
+ <p class="sl">So läuft es bei dir</p><small style="display:block;margin:0 6px 8px">Die letzten 10 Aufgaben je Reihe</small>
+ ${rows.length?`<div class="log">${rows.map(([y,a])=>{const r=a.reduce((n,v)=>n+v,0);return`<div class="tr"><b>${EN()?'×'+fmt(y):fmt(y)+'er'}</b><div class="dt">${a.map(v=>`<i class="${v?'':'x'}"></i>`).join('')}</div><span style="color:var(--${r>=a.length-1?'ok':r>=a.length*.7?'star':'bad'})">${r}/${a.length}</span></div>`}).join('')}</div>`:'<p class="why" style="margin:0 6px">Noch keine Aufgaben geübt. Starte eine Runde, dann siehst du hier, welche Reihen schon sitzen.</p>'}`;
+}
+function station(){ST[cur.st].k=='z'?tent():map()}
+// Kern: Hintergrund und Weltenhülle (Welt-Chips, Wischen, Karte)
+let bgW=0;
+const setBg=w=>{bgW=w;const b=$('#bg');if(b){b.style.background=GAME.sky(w,DK);b.innerHTML=`<svg viewBox="0 0 2560 1300" width="2560" height="1300">${GAME.scene(w)}</svg>`}};
+// Die Welt-Chips kleben unten am Bildschirm (sticky), die Karte steht darüber. Bei GAME.map.flip beginnt die Seite unten.
+function map(d){
+ clearInterval(G.iv);G={};document.body.classList.remove('pl');
+ const w=S.o.wd||0;setBg(w);
+ app.innerHTML=`<div class="hd"><h1>${GAME.title}</h1><div style="display:flex;gap:12px;align-items:center"><span class="tot">★ ${ST.reduce((n,_,i)=>n+sum(i),0)}</span><button class="ic" data-a="gear" aria-label="Einstellungen">⚙︎</button></div></div>
+ <div class="${d>0?'sw':d<0?'swl':''}"><div class="wh"><b>${WN[w].n}</b><small style="color:var(--star)">★ ${wsum(w)}</small></div>${GAME.worldMap(w)}<p class="code">Dein Code: ${code2()}</p></div>
+ <div class="wps">${WN.map((x,i)=>`<button class="wp${i==w?' on':''}" data-a="wd" data-v="${i}">${x.n}</button>`).join('')}</div>`;
+ const c=$('.wps'),b=$('.wp.on');if(c&&b)c.scrollLeft=b.offsetLeft-c.clientWidth/2+b.clientWidth/2;
+ if(GAME.map&&GAME.map.flip)window.scrollTo(0,document.documentElement.scrollHeight);
+}
+// Kern: Karte einer Welt (SVG, viewBox 360×410; mit GAME.map={flip:true} 360×430 und von unten nach oben: y wird zu 400−y). Stationen als Kreise mit Namensschild und Sternen,
+// Verbindungen (ST[i].pr) als gestrichelte Linien. Spiele passen sie über Hooks an:
+//   GAME.mapHeader(w)  zusätzliche SVG-Elemente oben (z. B. Spaltenüberschriften), Standard: nichts
+//   GAME.glyph(s)      Zeichen im Kreis (SVG-Teil), Standard: s.icon als Text. Hilfsfunktion: textGlyph(s, text)
+//   GAME.glyph(s) bekommt die Station mit schon umgerechnetem y und übersetztem Namen.
+// Eine Station mit s.menu=true öffnet erst GAME.station() (z. B. ein Übungsmenü), alle anderen starten sofort.
+const textGlyph=(s,ic)=>`<text x="${s.x}" y="${s.y+(ic.length>1?6:11)}" text-anchor="middle" font-size="${ic.length>1?16:34}" font-weight="700" style="fill:${s.c}">${ic}</text>`;
+function worldMapSvg(w){
+ const ix=wIx(w),fl=GAME.map&&GAME.map.flip,Y=y=>fl?400-y:y;
+ let o=`<svg class="mp" viewBox="0 0 360 ${fl?430:410}" role="group" aria-label="Karte">${GAME.mapHeader(w)}`;
+ ix.forEach(i=>ST[i].pr.forEach(p=>{const q=ST[p],s=ST[i];o+=`<line x1="${q.x}" y1="${Y(q.y)}" x2="${s.x}" y2="${Y(s.y)}" style="stroke:var(--card)" stroke-opacity=".9" stroke-width="4" stroke-dasharray="16 11" stroke-linecap="round"/>`}));
+ ix.forEach(i=>{
+  const s0=ST[i],s={...s0,y:Y(s0.y),n:T(s0.n)},wd=s.n.length*7.4+20;
+  o+=`<g data-a="${s.menu?'st':'go'}" data-v="${i}" role="button" tabindex="0" aria-label="${s.n}" style="cursor:pointer"><circle cx="${s.x}" cy="${s.y}" r="27" style="fill:var(--card);stroke:${s.c}" stroke-width="5"/>${GAME.glyph(s)}<rect x="${s.x-wd/2}" y="${s.y+33}" width="${wd}" height="34" rx="10" style="fill:var(--card)" opacity=".92"/><text x="${s.x}" y="${s.y+48}" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--ink)">${s.n}</text><text x="${s.x}" y="${s.y+61}" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--star)">★ ${sum(i)}</text></g>`;
+ });
+ return o+'</svg>';
+}
+// Kern: Rundenmotor (Timer, Sterne, Fehler, Feedback, Auto-Weiter, Ergebnisbildschirm).
+// Eine Runde = eine Station, GAME.rules.seconds Sekunden. Pro Aufgabe ruft der Kern GAME.task(s, fx), zeichnet GAME.view
+// und GAME.options, wertet den Tipp aus und geht nach kurzer Pause zur nächsten Aufgabe.
+// Aufgabe t: {key, st:[Schritt…]}. Schritt: {k:'Art', o:[Antworten], c:Index der richtigen, u:'Einheit'}.
+// Optional an t: zh (Hilfetext nach hintDelay), bad/errs (setzt der Kern), alles weitere gehört dem Spiel.
+// Rundenzustand G: {st:Stationsindex, n:bearbeitet, cor:richtig, err:Fehler, left:Restsekunden, si:Schrittindex, t:Aufgabe, log:[{t,ok}], q:Warteschlange, lock, dead, over}.
+// Schritt mit mehreren richtigen Antworten: s.ok = Liste der richtigen Werte (statt c). Nach jedem Tipp ruft der Kern GAME.answered(t, s, ok, j),
+// damit ein Spiel nach einem Strategieschritt die Folgeschritte neu aufbauen kann. Falsche Tipps merkt sich der Kern in s.wr (Index).
+// GAME.rules: scoring ('task' = Standard, 'threshold'), seconds, errorCost, text sowie Zeiten in ms (okDelay, badDelay, stepDelay, lockTask, lockStep, hintDelay).
+//   scoring 'task' (Dreisatzhelden): jede fehlerfreie Aufgabe gibt einen Stern (t.bad fehlt), ein falsches Endergebnis nimmt einen (G.err zählt Aufgaben).
+//   scoring 'threshold' (Vorlage): starsFrom, starsEvery. Ein Stern ab starsFrom richtigen Aufgaben, dann je starsEvery weitere einer mehr; G.err zählt jeden falschen Tipp.
+const RULES=Object.assign({scoring:'task',seconds:60,starsFrom:5,starsEvery:3,errorCost:1,okDelay:900,badDelay:1700,stepDelay:1300,lockTask:350,lockStep:550,hintDelay:5000},GAME.rules);
+const PT=RULES.scoring!='threshold';
+if(!RULES.text)RULES.text=PT?'Jede fehlerfreie Aufgabe gibt einen Stern, ein falsches Ergebnis nimmt einen.':`Ein Stern ab ${RULES.starsFrom} richtigen Aufgaben, dann alle ${RULES.starsEvery} weiteren einer mehr. Jeder Fehler nimmt ${RULES.errorCost==1?'einen Stern':RULES.errorCost+' Sterne'}.`;
+const stars=c=>c>=RULES.starsFrom?Math.floor((c-RULES.starsFrom)/RULES.starsEvery)+1:0;
+const pips=PT?()=>{$('#sc').innerHTML=`<span>★ ${G.cor}</span><span style="margin-left:16px;color:var(--${G.err?'bad':'mute'})">✗ ${G.err}</span>`}:()=>{$('#sc').innerHTML='★ '+stars(G.cor)+(G.err?` <span style="color:var(--bad)">✗ ${G.err}</span>`:'');$('#pips').innerHTML=Array.from({length:9},(_,k)=>{const i=G.cor-4+k;if(i<0)return'<i class="pip" style="visibility:hidden"></i>';const s=i>=RULES.starsFrom-1&&(i-(RULES.starsFrom-1))%RULES.starsEvery==0;return`<i class="pip${s?' s':''}${i<G.cor?' on':''}${i==G.cor?' act':''}" style="opacity:${Math.max(.2,1-Math.abs(k-4)*.2)}">${s?'★':''}</i>`}).join('')};
+const upd=()=>{$('#bi').style.width=G.left/G.tot*100+'%';$('#bar').classList.toggle('late',G.left<15);$('#tm').textContent=Math.ceil(G.left)};
+function start(){
+ document.body.classList.add('pl');setBg(ST[cur.st].w);
+ G={st:cur.st,n:0,cor:0,q:[],log:[],err:0,left:RULES.seconds,run:0};G.tot=G.left;
+ app.innerHTML=`<div class="top"><button class="ic" data-a="st" data-v="${cur.st}" aria-label="Beenden">✕</button>${PT?'<b class="tot" id="sc" style="flex:1;white-space:nowrap;font-size:24px">★ 0</b>':'<b class="tot" id="sc" style="min-width:52px;white-space:nowrap">★ 0</b><div class="pips" id="pips"></div>'}<b id="tm" style="min-width:44px;text-align:right"></b></div><div class="bar" id="bar"><i id="bi"></i></div><div id="tk"></div>`;
+ pips();upd();nextTask();G.ts=Date.now();G.run=1;
+ G.iv=setInterval(()=>{
+  if(!G.run)return;
+  const n=Date.now();G.left-=(n-G.ts)/1000;G.ts=n;
+  if(G.left<=0){G.left=0;upd();res();return}
+  upd();
+ },100);
+}
+function nextTask(){
+ const s=ST[G.st];let t,n=0,fx;
+ if(GAME.repeats(s)&&G.q.length&&G.n>=G.q[0][0])fx=G.q.shift()[1];
+ do{t=GAME.task(s,fx)}while(t.key==G.last&&++n<20);
+ G.last=t.key;
+ G.t=t;G.si=0;G.lock=0;
+ $('#tk').innerHTML=`<div class="sw" id="sw">${GAME.head(t)}<div class="card" id="sv"></div>${t.zh?`<div class="zh" id="zh">Tipp: ${t.zh}</div>`:''}<div id="in"></div></div>`;
+ step(0);
+ if(t.zh)setTimeout(()=>{const z=$('#zh');if(z&&G.t===t)z.classList.add('in')},RULES.hintDelay);
+}
+function step(zoom){
+ const t=G.t,s=t.st[G.si];
+ G.dead=Date.now()+(zoom?RULES.lockStep:RULES.lockTask);
+ $('#sv').innerHTML=GAME.view(t,zoom?0:1);
+ $('#in').innerHTML=GAME.options(t,s);
+ if(zoom)anim(t);
+}
+function anim(t){
+ const g=G,s=performance.now();
+ (function f(n){if(g!==G||G.t!==t||G.lock||G.over)return;const p=Math.min(1,(n-s)/550);$('#sv').innerHTML=GAME.view(t,p);if(p<1)requestAnimationFrame(f)})(s);
+}
+function ans(j){
+ if(G.lock||Date.now()<G.dead)return;
+ const t=G.t,s=t.st[G.si],g=G,last=G.si==t.st.length-1,ok=s.ok?s.ok.includes(s.o[j]):j==s.c;
+ if(!ok){t.bad=1;t.errs=(t.errs||0)+1;if(s.wr===undefined)s.wr=j;if(!PT)G.err++;pips()}
+ GAME.answered(t,s,ok,j);
+ if(last)fin(ok,j);
+ else if(ok){G.si++;step(1)}
+ else{G.lock=1;mark(s,j);shk();setTimeout(()=>{if(g!==G||G.t!==t||G.over)return;G.lock=0;G.si++;step(1)},RULES.stepDelay)}
+}
+function fin(ok,j){
+ const g=G,t=G.t,s=t.st[Math.min(G.si,t.st.length-1)];
+ G.lock=1;G.n++;G.si=t.st.length;G.log.push({t,ok});
+ const tk=GAME.track(t,ST[g.st]);
+ if(tk){S.tr=S.tr||{};S.tr[tk]=(S.tr[tk]||[]).concat(ok?1:0).slice(-10);sv()}
+ $('#sv').innerHTML=GAME.view(t);
+ document.querySelectorAll('.op').forEach((e,i)=>{e.disabled=true;e.classList.add(i==s.c?'good':i==j?'bad':'dim')});
+ if(PT){if(ok&&!t.bad)G.cor++;if(!ok)G.err++}else if(ok)G.cor++;
+ const rq=GAME.requeue(t);if((!ok||t.bad)&&rq)G.q.push([G.n+3,rq]);
+ pips();
+ if(!ok)shk();
+ setTimeout(()=>{if(g!==G||G.over)return;nextTask()},ok?RULES.okDelay:RULES.badDelay);
+}
+const rl=g=>g.log.length?'<h2 style="text-align:left;margin:14px 2px 4px">Deine Aufgaben</h2>'+(GAME.review?'<small style="display:block;margin:0 4px 8px;color:var(--mute)">Tippe auf eine Aufgabe, um den Lösungsweg zu sehen.</small>':'')+g.log.map(({t,ok},ix)=>{
+ const er=ok&&t.errs?`<small style="color:var(--bad);font-weight:700">✗ ${t.errs}</small>`:'';
+ if(!GAME.review)return`<div class="lr ${ok?'ok':'no'}"><b>${ok?'✓':'✗'}</b><span>${GAME.logLine(t)}</span>${er}</div>`;
+ return`<div><div class="lr ${ok?'ok':'no'}" id="lr${ix}" role="button" tabindex="0" data-a="rv" data-v="${ix}" aria-expanded="false" style="cursor:pointer"><b>${ok?'✓':'✗'}</b><span>${GAME.logLine(t)}</span>${er}<i class="chv" style="color:var(--mute);font-style:normal">▾</i></div><div class="sol" id="sol${ix}" hidden></div></div>`}).join(''):'';
+// Lösungsweg einer Aufgabe im Ergebnis auf- und zuklappen. Den Inhalt liefert GAME.review(t) (HTML), nur wenn das Spiel ihn anbietet.
+function rv(i){
+ const g=G,e=g.log[i],row=$('#lr'+i),box=$('#sol'+i);if(!e||!box)return;
+ const open=box.hidden;box.hidden=!open;row.setAttribute('aria-expanded',open);row.querySelector('.chv').textContent=open?'▴':'▾';
+ if(!open||box.dataset.f)return;box.dataset.f=1;
+ box.innerHTML=GAME.review(e.t);
+}
+function res(){
+ clearInterval(G.iv);
+ G.over=1;const g=G,gs=PT?g.cor:stars(g.cor),pen=g.err*RULES.errorCost,s=Math.max(0,gs-pen),L=prog(g.st)[0];
+ L.s=Math.max(L.s,s);sv();
+ app.innerHTML=PT?`<div class="res"><div><span class="sts"><i class="lit">★ ${s}</i></span></div><h1>${s?'Gut gemacht!':'Noch kein Stern'}</h1>
+ <p>${g.cor} fehlerfrei gelöst<br><small>★ ${gs}${g.err?` <b style="color:var(--bad)">− ${pen} falsch ✗</b>`:''} = ★ ${s}</small><br><small>${RULES.text}</small></p>
+ <button class="go" data-a="again">Nochmal</button><button class="go sec" data-a="map">Zurück</button>${GAME.resultExtra(g)}<div class="log">${rl(g)}</div></div>`
+ :`<div class="res"><div>${st(s)}</div><h1>${s?(s>3?'Wow!':['','Geschafft','Stark','Perfekt'][s]):'Noch nicht geschafft'}</h1>
+ <p>${g.cor} richtige Aufgaben<br><small>★ ${gs}${g.err?` <b style="color:var(--bad)">− ${pen} Fehler ✗</b>`:''} = ★ ${s}</small><br><small>${RULES.text}</small></p>
+ <button class="go" data-a="again">Nochmal</button><button class="go sec" data-a="map">Zurück</button>${GAME.resultExtra(g)}<div class="log">${rl(g)}</div></div>`;
+}
+// Kern: Spielstand-Code (Adjektiv, Adjektiv, Nomen, Ziffer) mit Prüfsumme.
+// Inhalt: je Welt der Anteil der Stationen mit mindestens einem Stern, in Achteln (0 bis 8). Nutzlast = 9 hoch Weltenzahl.
+// Prüfraum = 10 400 000 / 9^Welten: 1 Welt 1:1 155 555, 3 Welten 1:14 266, 5 Welten 1:176 (Dreisatz), 6 Welten 1:19, ab 8 geht es nicht mehr.
+// Nach 3 Fehlversuchen 30 s Sperre (in settings.js). Mehr Welten brauchen längere Wortlisten (AD, NO).
+const AD='rot blau gelb bunt klein schnell lustig stark leis laut mutig flink froh brav fein frisch gut hell kalt warm alt neu jung lang kurz rund spitz sanft wild zahm nett klug frech stolz zart glatt rau weich hart nass trocken sauber schlau ruhig dick tief flach schwarz golden silbern flauschig freundlich geduldig witzig wichtig lecker schick cool fix zufrieden neugierig grau braun ehrlich gesund reich hungrig durstig eckig lieb kuschlig sportlich listig tapfer mild still scharf steil leer voll echt schlicht pfiffig munter heiter sicher rasch wach frei treu blank fest ernst schlank rosig lebhaft bequem robust zierlich luftig'.split(' ');
+const NO=[...'Apfel Baum Berg Ball Bagger Delfin Drache Eimer Esel Fisch Fuchs Hase Hund Igel Lachs Mond Ofen Pilz Pinsel Rabe Regen Ring Sand Schuh See Stern Stuhl Tiger Tisch Vogel Wal Wurm Zug Affe Elch Frosch Honig Kaktus Koala Kuchen Nebel Otter Panda Pirat Salat Schnee Strand Tunnel Wind'.split(' ').map(x=>[x,'er']),...'Birne Blume Ente Eule Gabel Gans Insel Jacke Katze Kerze Kiwi Kuh Lampe Maus Nase Nuss Pizza Rose Sonne Tasse Tonne Uhr Wolke Biene Brille Burg Dose Feder Flasche Krone Lupe Mango Rakete Socke Spinne Tomate Wiese Zitrone'.split(' ').map(x=>[x,'e']),...'Auto Boot Brot Buch Dach Gras Haus Herz Schaf Sofa Zebra Zelt Eis Feuer Kamel Pferd Segel'.split(' ').map(x=>[x,'es'])];
+const PM=9n**BigInt(WN.length),WT=BigInt(AD.length*AD.length*NO.length),DD=10n,TT=WT*DD,KK=TT/PM,MB=1234567891n;
+const inv=(a,m)=>{let r0=a,r1=m,s0=1n,s1=0n;while(r1){const q=r0/r1;[r0,r1]=[r1,r0-q*r1];[s0,s1]=[s1,s0-q*s1]}return(s0%m+m)%m};
+let MA=2654435761n,MI;for(;;MA++){MI=inv(MA,TT);if(MA*MI%TT==1n)break}
+const hs=P=>(P*0x9E3779B1n+0x7F4A7C15n)%1000000007n%KK;
+let badN=0,lockT=0;
+function code2(){
+ let P=0n;
+ for(let w=0;w<WN.length;w++){let d=0,t=0;wIx(w).forEach(i=>prog(i).forEach(l=>{t++;if(l.s>0)d++}));P=P*9n+BigInt(Math.round(8*d/t))}
+ const Y=((P*KK+hs(P))*MA+MB)%TT,r=Y/DD,L=BigInt(AD.length),r2=r/L,[nn,en]=NO[Number(r2/L)];
+ return`${AD[Number(r%L)]}${en} ${AD[Number(r2%L)]}${en} ${nn} ${Y%DD}`;
+}
+function load2(txt){
+ const w=txt.trim().split(/\s+/);
+ if(w.length!=4||!/^\d$/.test(w[3]))return 0;
+ const ni=NO.findIndex(x=>x[0].toLowerCase()==w[2].toLowerCase());if(ni<0)return 0;
+ const en=NO[ni][1],ai=AD.findIndex(x=>x+en==w[0].toLowerCase()),bi=AD.findIndex(x=>x+en==w[1].toLowerCase());if(ai<0||bi<0)return 0;
+ const L=BigInt(AD.length),Y=((BigInt(ni)*L+BigInt(bi))*L+BigInt(ai))*DD+BigInt(w[3]),X=((Y-MB)%TT+TT)*MI%TT,P=X/KK;
+ if(P>=PM||hs(P)!=X%KK)return 0;
+ let q=P;const bk=[];for(let k=WN.length-1;k>=0;k--){bk[k]=Number(q%9n);q/=9n}
+ for(let k=0;k<WN.length;k++){const ix=wIx(k);let n=Math.round(bk[k]/8*ix.length);ix.forEach(i=>{S.p[ST[i].id]=[{s:n-->0?1:0}]})}
+ sv();return 1;
+}
+// Kern: Aussehen (Hell/Dunkel/Auto), Schrift, Einstellungsblatt (Sprache nur mit GAME.i18n, sonst Schreibweise)
+const FNT={a:"Andika",k:"'Atkinson Hyperlegible'",n:"Nunito",s:"ui-rounded"};
+function applyTheme(){
+ const m=S.o.md||'a',dk=m=='d'||(m=='a'&&matchMedia('(prefers-color-scheme: dark)').matches),r=document.documentElement.style;DK=dk?1:0;
+ const p=dk?['#242428','#303036','#4a4a52','#f5f5f7','#a1a1a8','#4da3ff']:['#f4f4f6','#ffffff','#d8d8de','#1d1d1f','#6e6e73','#0a6cff'];
+ ['--bg','--card','--line','--ink','--mute','--ac'].forEach((k,i)=>r.setProperty(k,p[i]));
+ const sc=dk?['#4da3ff','#ffb340','#c58af9','#32d74b','#ff6961','#ffd60a']:['#0a6cff','#d96f00','#8e44d6','#1fa850','#e5372d','#f5b301'];
+ ['--a','--b','--f','--ok','--bad','--star'].forEach((k,i)=>r.setProperty(k,sc[i]));
+ GAME.theme(dk);
+ r.setProperty('color-scheme',dk?'dark':'light');
+ r.setProperty('--ff',FNT[S.o.ft||'a']+',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif');
+ if($('#bg'))setBg(bgW);
+}
+function opts2(){
+ const d=document.createElement('div');d.className='sheet';
+ d.innerHTML=`<div class="pn2"><div class="ph"><h1 style="font-size:24px">Einstellungen</h1><button class="pdone" id="cl">Fertig</button></div>
+ ${GAME.i18n?`<p class="sl">Sprache</p><div class="seg"><button id="n0" class="${EN()?'':'on'}">Deutsch</button><button id="n1" class="${EN()?'on':''}">Englisch</button></div>`:`<p class="sl">Schreibweise</p><div class="seg"><button id="n0" class="${S.o.intl?'':'on'}">Deutsch · :</button><button id="n1" class="${S.o.intl?'on':''}">International × ÷</button></div>`}
+ <p class="sl">Aussehen</p><div class="seg">${[['a','Auto'],['l','Hell'],['d','Dunkel']].map(([k,n])=>`<button data-md="${k}" class="${(S.o.md||'a')==k?'on':''}">${n}</button>`).join('')}</div>
+ <p class="sl">Schrift</p><div class="fg">${[['a','Andika'],['k','Atkinson'],['n','Nunito'],['s','System']].map(([k,n])=>`<button data-ft="${k}" class="ftb${(S.o.ft||'a')==k?' on':''}" style="font-family:${FNT[k]}">5 l Wasser<small>${n}</small></button>`).join('')}</div>
+ ${GAME.settings?GAME.settings.html():''}
+ <p class="sl">Spielstand</p><div class="grp"><div class="row col"><small>Dein Code</small><b class="cd">${code2()}</b></div><div class="row col"><input type="text" id="ci" placeholder="Code eintippen, z. B. roter lustiger Apfel 7" autocomplete="off" autocapitalize="off"><button class="btn" id="cb">Code laden</button></div></div>
+ <p id="cm" class="fb no" style="font-size:15px;margin:8px 6px 0"></p>
+ <button class="rst" id="rs">Spielstand zurücksetzen</button></div>`;
+ document.body.append(d);
+ const nt=GAME.i18n?v=>{S.o.lang=v?'en':'de';sv();document.documentElement.lang=v?'en':'de';document.title=T(GAME.title);d.remove();map();opts2()}:v=>{S.o.intl=v;sv();$('#n0').classList.toggle('on',!v);$('#n1').classList.toggle('on',!!v)};
+ $('#n0').onclick=()=>nt(0);$('#n1').onclick=()=>nt(1);
+ if(GAME.settings)GAME.settings.bind(d);
+ $('#cb').onclick=()=>{if(Date.now()<lockT)$('#cm').textContent='Zu viele Versuche. Warte kurz und probiere es dann nochmal.';else if(load2($('#ci').value)){d.remove();map()}else{if(++badN>=3){badN=0;lockT=Date.now()+30000}$('#cm').textContent='Dieser Code passt nicht. Prüfe die Adjektive, das Nomen und die Ziffer.'}};
+ let armed=0;
+ $('#rs').onclick=e=>{
+  if(!armed){armed=1;e.target.textContent='Wirklich löschen? Nochmal tippen';setTimeout(()=>{armed=0;e.target.textContent='Spielstand zurücksetzen'},3500)}
+  else{S={p:{},o:S.o,v:S.v};sv();d.remove();map()}
+ };
+ $('#cl').onclick=()=>{d.remove();map()};
+ const grp=(sel,key)=>d.querySelectorAll(sel).forEach(b=>b.onclick=()=>{S.o[key]=b.dataset[sel.slice(6,8)=='md'?'md':'ft'];sv();applyTheme();d.querySelectorAll(sel).forEach(x=>x.classList.toggle('on',x==b))});
+ grp('[data-md]','md');grp('[data-ft]','ft');
+ d.onclick=e=>{if(e.target===d){d.remove();map()}};
+}
+// Spiel Dreisatzhelden: Schnittstelle zum Kern. Alles, was der Kern vom Spiel erwartet, hängt hier an GAME.
+// Diese Datei muss nach allen anderen Spiel-Dateien und vor core/defaults.js stehen.
+// Beschriftung einer Antworttaste (auch für den Lösungsweg im Ergebnis)
+const olab=(t,s,v)=>{const mu=isMul(t,s.k),fc=s.k[0]=='f';return s.k=='t'?v:fc?(mu?M():D())+' '+fmt(v):(typeof v=='string'?'→ '+v:fmt(v)+`<small> ${s.u}</small>`)};
+Object.assign(GAME,{
+ // Farbvariablen des Spiels (PAL), vom Kern bei jedem Wechsel von Hell/Dunkel aufgerufen
+ theme:dk=>{PAL=dk?{fm:'#3ed1c6',fd:'#ff7aa8',rm:'#4da3ff',rd:'#ffb340'}:{fm:'#0d8a82',fd:'#d6336c',rm:'#0a6cff',rd:'#d96f00'}},
+ // Darstellung der Aufgabe im Schrittzustand G.si, p = Animationsfortschritt 0 bis 1
+ view:(t,p)=>svg(t,p),
+ // Kopf der Aufgabe: Etikett und Aufgabentext
+ head:t=>`<span class="pill">${t.z?'Übungszelt':t.gen?'Gemischt':t.pr?'Proportional ⇉':'Antiproportional ⇄'}</span>${t.z?'<p class="ctx">Rechne aus.</p>':`<p class="ctx">${FT(t.x[0],t)} ${FT(t.x[1],t)}</p>`}`,
+ // Antworttasten des aktuellen Schritts s (HTML mit .opts und Tasten .op, data-a="o")
+ options:(t,s)=>{
+  const mu=isMul(t,s.k),fc=s.k[0]=='f',col=s.k=='t'||s.k=='z'?'':fc?(mu?PAL.fm:PAL.fd):(mu?PAL.rm:PAL.rd);
+  return`<div class="opts">${s.o.map((v,j)=>`<button class="op${s.k=='t'||s.k=='z'?' t':''}" ${col?`style="color:${col};background:${col}26;border-color:${col}"`:''} ${s.k=='z'&&v==='direkt'?'style="color:var(--sp);background:transparent;border:2px dashed var(--sp)"':''} data-a="o" data-v="${j}">${olab(t,s,v)}</button>`).join('')}</div>`;
+ },
+ // Neue Aufgabe für Station s. fx = Wert aus der Wiederholungs-Warteschlange (oder undefined)
+ task:(s,fx)=>{
+  const pc=()=>fx&&s.lv[0].f?(s.lv.find(l=>l.f.includes(fx))||pick(s.lv)):pick(s.lv);
+  const t=s.k=='z'?genZ(s.w):s.k=='dr'?genK(pick(s.lv),s.tr=='prop'):s.k=='m2'?genK(pick(s.lv),Math.random()<.5,1):s.k=='m1'?gen(pc(),pick(['up','dn']),pick(['prop','anti']),fx,1):gen(pc(),s.k,s.tr,fx);
+  t.hint=t.z?1:!!S.o.help;
+  return t;
+ },
+ // Nach jedem Tipp: Strategieschritt (Zwischenmenge, direkt) baut die Folgeschritte neu auf
+ answered:(t,s,ok,j)=>{if(s.ok)setm(t,ok?s.o[j]:1,G.si)},
+ // Wiederholung falscher Aufgaben: Stationen, bei denen sie vorkommt, und der Wert, der wiederkehrt
+ repeats:s=>['up','dn','m1'].includes(s.k),
+ requeue:t=>t.f&&!t.kd?t.f:0,
+ // Etikett fürs Tracking der letzten 10 Ergebnisse (hier: Welt und Reihe), oder null
+ track:(t,s)=>t.z?s.w+':'+t.f:null,
+ // Zeile der Aufgabenliste auf dem Ergebnisbildschirm (innerhalb des span)
+ logLine:t=>{
+  const o=t.z?`${t.b} ${t.up?M():D()} ${t.f} = ${t.r}`:`${fmt(t.a)} ${t.ua} → ${fmt(t.a2)} ${t.ua} · ${fmt(t.b)} ${t.ub} → ${fmt(t.r)} ${t.ub}`,x=t.z?'':t.kd?(t.dr?`direkt ${topM(t)?M():D()} ${fmt(Math.max(t.a,t.a2)/Math.min(t.a,t.a2))}`:`${t.m||1} ${t.ua} = ${fmt(t.um??t.u)} ${t.ub}${t.dir?(EN()?' · also possible directly':' · auch direkt möglich'):t.ms&&(t.m||1)<Math.max(...t.ms)?(EN()?` · also possible via ${Math.max(...t.ms)}`:` · auch über ${Math.max(...t.ms)} möglich`):''}`):`${t.up?M():D()} ${fmt(t.f)}`;
+  return`${o} <small>${x}</small>`;
+ },
+ // Lösungsweg zum Aufklappen im Ergebnis: Bild der fertigen Aufgabe und alle falschen Tipps
+ review:t=>{
+  const g=G,old=[g.t,g.si];g.t=t;g.si=t.st.length;const sh=svg(t);g.t=old[0];g.si=old[1];
+ const NM={z:'Zwischenmenge',f1:'Faktor',f2:'Faktor',fd:'Faktor',f:'Faktor',u:'Zwischenwert',r:'Ergebnis',t:'Typ'},pl=v=>typeof v=='string'?v:fmt(v),gd=(s,v,j)=>s.ok?s.ok.includes(v):j==s.c;
+ const rows=t.st.filter(s=>s.wr!==undefined).map(s=>`<p class="sl" style="margin:14px 4px 6px">${NM[s.k]||''}</p><div class="opts">${s.o.map((v,j)=>`<button class="op ${gd(s,v,j)?'good':j==s.wr?'bad':'dim'}" disabled>${olab(t,s,v)}</button>`).join('')}</div><small style="display:block;margin:6px 4px 0">Du hast gewählt: <b style="color:var(--bad)">${pl(s.o[s.wr])}</b> · Richtig: <b style="color:var(--ok)">${s.o.filter((v,j)=>gd(s,v,j)).map(pl).join(' / ')}</b></small>`).join('');
+  return`<div class="card" style="margin-top:6px">${sh}</div>${rows}`;
+ },
+ // Zusätzliche Tasten auf dem Ergebnisbildschirm
+ resultExtra:g=>ST[g.st].k=='z'?`<button class="go sec" data-a="st" data-v="${g.st}">Meine Reihen ansehen</button>`:'',
+ // Hintergrund: Szene (SVG-Inhalt 2560×1300) und Himmelsfarbe je Welt
+ scene:w=>scene(w),
+ sky:(w,dk)=>SC[w][dk?3:0],
+ // Kopf und Symbole der Karte (die Karte selbst zeichnet core/mapkit.js) und Weiche beim Antippen einer Zeltstation
+ mapHeader:w=>w<4?hd('Proportional',95,'var(--pr)')+hd('Antiproportional',265,'var(--an)'):'',
+ glyph:s=>s.k=='z'?`<path d="M${s.x-16} ${s.y+12}L${s.x} ${s.y-15}L${s.x+16} ${s.y+12}Z" style="fill:${s.c}"/><path d="M${s.x-4.5} ${s.y+12}L${s.x} ${s.y-2}L${s.x+4.5} ${s.y+12}Z" style="fill:var(--card)"/>`:textGlyph(s,icon(s)),
+ station:()=>station(),
+ // Englisch: Wörterbuch aus translations.js
+ i18n:{en:WORTBUCH_EN},
+ // Zusätzliche Schalter im Einstellungsblatt
+ settings:{
+  html:()=>`<p class="sl">Hilfe</p><div class="grp"><label class="row"><span>Pfeilhilfe<small>Der Faktor steht schon am Pfeil</small></span><input type="checkbox" class="tg" id="oh" ${S.o.help?'checked':''}></label></div>`,
+  bind:()=>{$('#oh').onchange=e=>{S.o.help=+e.target.checked;sv()}}
+ }
+});
+// Kern: Standardwerte für alle optionalen Hooks und Prüfung des Spiels. Steht nach hooks.js, vor boot.js.
+const HOOK_DEFAULTS={
+ theme:()=>{},                                   // Spielfarben bei Hell/Dunkel-Wechsel
+ scene:()=>'',sky:()=>'transparent',             // Hintergrund
+ mapHeader:()=>'',glyph:s=>textGlyph(s,s.icon||'★'),
+ worldMap:w=>worldMapSvg(w),
+ station:()=>map(),                              // Antippen einer Station mit s.menu
+ head:t=>`<p class="ctx">${t.text||''}</p>`,    // Aufgabentext über dem Bild
+ options:(t,s)=>`<div class="opts">${s.o.map((v,j)=>`<button class="op${s.o.length==2?' t':''}" data-a="o" data-v="${j}">${typeof v=='number'?fmt(v)+(s.u?`<small> ${s.u}</small>`:''):v}</button>`).join('')}</div>`,
+ repeats:()=>false,requeue:()=>0,                // falsche Aufgaben wiederholen
+ track:()=>null,                                 // „letzte 10“-Tracking
+ answered:()=>{},                                // nach jedem Tipp (t, s, ok, j), z. B. Folgeschritte neu aufbauen
+ logLine:t=>t.log||'',resultExtra:()=>''         // Ergebnisbildschirm. Optional: review(t) = Lösungsweg zum Aufklappen, i18n, map:{flip}, migrate(S)
+};
+for(const k in HOOK_DEFAULTS)if(!(k in GAME))GAME[k]=HOOK_DEFAULTS[k];
+(()=>{ // Pflichtteile prüfen, damit Fehler beim Entwickeln eine klare Meldung geben
+ const miss=[];
+ for(const k of ['key','title','rules'])if(!GAME[k])miss.push('GAME.'+k);
+ for(const k of ['task','view'])if(typeof GAME[k]!='function')miss.push('GAME.'+k+'()');
+ if(!Array.isArray(WN)||!WN.length)miss.push('WN (Welten)');
+ if(Array.isArray(WN)&&WN.length>6)miss.push('höchstens 6 Welten (Spielstand-Code, siehe core/code.js)');
+ if(!Array.isArray(ST)||!ST.length)miss.push('ST (Stationen)');
+ ST.forEach(s=>{for(const k of ['id','n','x','y','w','pr','c'])if(s[k]===undefined)miss.push('ST['+s.id+'].'+k)});
+ if(miss.length)throw new Error('Spiel unvollständig, es fehlt: '+miss.join(', '));
+})();
+// Kern: Sprachumschaltung (optional). Ein Spiel liefert GAME.i18n={en:{'Deutscher Text':'English text',…}}.
+// Ohne GAME.i18n bleibt alles deutsch und T() ändert nichts. Mit Wörterbuch gilt: ist S.o.lang=='en', werden alle Texte der Seite
+// (auch später eingefügte) per Wörterbuch übersetzt. Ganze Wörter, längste Einträge zuerst. Zahlen und Einheiten setzt das Spiel selbst (EN(), fmt, M, D).
+const TR=(GAME.i18n&&GAME.i18n.en)||null;
+const KR=TR?new RegExp('(?<![A-Za-zÄÖÜäöüß])('+Object.keys(TR).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-zÄÖÜäöüß])','g'):null;
+const T=s=>EN()&&KR?String(s).replace(KR,m=>TR[m]):s;
+if(KR){
+ const xl=n=>{if(!EN()||!n||/^(SCRIPT|STYLE)$/.test(n.nodeName))return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT,{acceptNode:x=>/^(SCRIPT|STYLE)$/.test(x.parentNode.nodeName)?2:1}),a=[];let x;while(x=w.nextNode())a.push(x);a.forEach(x=>{const v=T(x.nodeValue);if(v!==x.nodeValue)x.nodeValue=v});if(n.querySelectorAll)n.querySelectorAll('[aria-label],[placeholder]').forEach(e=>['aria-label','placeholder'].forEach(k=>{const v=e.getAttribute(k);if(v){const y=T(v);if(y!==v)e.setAttribute(k,y)}}))};
+ new MutationObserver(ms=>{if(!EN())return;ms.forEach(m=>{m.addedNodes.forEach(n=>xl(n.nodeType==1?n:n.parentNode));if(m.type=='characterData')xl(m.target.parentNode)})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+ document.documentElement.lang=EN()?'en':'de';document.title=T(GAME.title);
+}
+// Kern: Start, Tastatur (1 bis 5, Pfeiltasten, Enter/Leertaste auf Karten-Stationen), Wischen zwischen Welten, Klick-Verteiler.
+// Klick-Verteiler: jedes Element mit data-a löst eine Aktion aus (st, go, o, map, wd, again, gear, rv).
+applyTheme();
+document.addEventListener('keydown',e=>{if(/^[1-5]$/.test(e.key)&&!document.querySelector('.sheet')){const b=document.querySelectorAll('.op')[+e.key-1];if(b&&!b.disabled)b.click()}});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if((S.o.md||'a')=='a')applyTheme()})}catch(e){}
+const swW=d=>{const w=(S.o.wd||0)+d;if(w<0||w>=WN.length)return;S.o.wd=w;sv();map(d)};
+let tx0=0,ty0=0;
+document.addEventListener('touchstart',e=>{const t=e.touches[0];tx0=t.clientX;ty0=t.clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(!$('.wps')||$('.sheet'))return;const t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)swW(dx<0?1:-1)},{passive:true});
+document.addEventListener('keydown',e=>{if(!$('.wps')||$('.sheet'))return;if(e.key=='ArrowRight')swW(1);if(e.key=='ArrowLeft')swW(-1)});
+app.onkeydown=e=>{ // Stationen auf der Karte und aufklappbare Zeilen im Ergebnis sind role=button: Enter und Leertaste lösen sie aus
+ const g=e.target.closest&&e.target.closest('svg.mp [role=button],.lr[role=button]');
+ if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+};
+app.onclick=e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ if(a=='st'){cur.st=+v;GAME.station()}
+ else if(a=='map')map();
+ else if(a=='wd'){const o=S.o.wd||0;S.o.wd=+v;sv();map(+v>o?1:+v<o?-1:0)}
+ else if(a=='go'){cur.st=+v;start()}
+ else if(a=='rv')rv(+v);
+ else if(a=='o')ans(+v);
+ else if(a=='again')start();
+ else if(a=='gear')opts2();
+};
+map();
+</script></body></html>
